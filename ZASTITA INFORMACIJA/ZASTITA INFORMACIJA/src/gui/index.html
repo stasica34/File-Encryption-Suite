@@ -1,0 +1,585 @@
+<!DOCTYPE html> 
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>File Encryption Suite</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+  extend: {
+    fontFamily: {
+      sans: ['Orbitron', 'sans-serif'],
+        tech: ['Rajdhani', 'sans-serif'],
+     },
+    colors: {
+      primary: {
+        400: "#4fd1ff",  
+        500: "#00ffff",  
+        600: "#0088ff", 
+      },
+
+      dark: {
+        900: "#0b1020",  
+        950: "#05070d",  
+        text: "#00ffff",
+        border: "#1f3b5c",
+        card: "#0f1a2b",
+      },
+      light: {
+      bg: "#2b0f45",     
+      border: "#5a267f",  
+      card: "#3a155f",    
+      text: "#f5e9ff",    
+      h: "#c77dff",       
+      accent: "#00f5ff",  
+      },
+      accent: {
+        500: "#ff2fdc",  
+        600: "#d100b8",
+      }
+    },
+  },
+}
+
+};
+
+</script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+    <body class="bg-light-bg text-light-text
+       dark:bg-gradient-to-br
+       dark:from-dark-950
+       dark:via-dark-900
+       dark:to-dark-800
+       dark:text-gray-100
+       min-h-screen 
+       overflow-x-hidden 
+       font-sans 
+       transition-colors 
+       duration-[7000ms]
+       ease-in-out
+       p-5" 
+       >
+     <!-- Header -->
+    <div class="grid grid-cols-3 items-center mb-6">
+      <!--Left -->
+      <div class="flex flex-col items-center text-left">
+        <div class="flex flex-col gap-3 items-start mb-6 border border-primary-500/30 p-4 rounded-lg">
+          <div class="flex items-center gap-3">
+            <h2 class="text-light-h dark:text-dark-text text-xl font-semibold flex items-center gap-2">
+              
+              <img src="slike\content-management-system.png" alt="FSW" class="w-7 h-7 object-contain" />
+              <span class="min-w-[50px]">FSW:</span>
+            </h2>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="fswToggle" class="sr-only peer" />
+              <div class="w-11 h-6 bg-gray-600 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary-500/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-500"></div>
+              <span id="fswToggleLabel" class="ml-3 text-xs font-medium text-gray-400 transition-colors">Disabled</span>
+            </label>
+          </div>
+          <div class="flex items-center gap-3">
+            <h2 class="text-light-h dark:text-dark-text text-xl font-semibold flex items-center gap-2">
+              <img src="slike\internet-connection.png" alt="TCP" class="w-7 h-7 object-contain" />
+              <span class="min-w-[50px]">TCP:</span>
+            </h2>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="tcpMasterToggle" class="sr-only peer" />
+              <div class="w-11 h-6 bg-gray-600 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-500/50 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-500"></div>
+              <span id="tcpMasterToggleLabel" class="ml-3 text-xs font-medium text-gray-400 transition-colors">Offline</span>
+            </label>
+          </div>
+       </div>
+      </div>
+      <!-- Centar -->
+      <div class="flex flex-col items-center text-center">
+        <h1 class="text-light-text dark:text-dark-text text-3xl font-bold flex items-center gap-3">
+          <img src="slike\framework.png" alt="CipherVault Logo" class="w-10 h-14 object-contain" />
+            <span>CipherVault</span>
+          </h1>
+          <p class="mt-2 text-light-text/70 dark:text-dark-text/70 text-lg font-light max-w-xl">
+            Military-grade file encryption with real-time monitoring
+          </p>
+          <div
+            class="mt-4 w-40 h-1 rounded-full
+                    bg-gradient-to-r
+                    from-light-border to-light-text
+                    dark:from-primary-500 dark:to-primary-600">
+           </div>
+      </div>
+      <!-- Right -->
+      <div class="flex justify-end">
+            <button id="themeToggle" class="flex items-center gap-2 px-4 py-2 rounded-lg transition-all border border-primary-500/30">
+              <img id="themeIcon" src="slike/day-and-night.png" width="22" height="22" alt="theme">
+              <span id="themeText">Dark Mode</span>
+            </button>
+      </div>
+      <!-- Help button -->
+      <button id="helpBtn" class="flex items-center gap-2 px-4 py-2 rounded-lg transition-all">
+            <img id="helpIcon" src="https://img.icons8.com/neon/96/info.png" width="20" height="20" alt="info">
+            <span id="helpText">Kako koristiti?</span>
+      </button>   
+      <div id="instructions" style="
+              display: none; 
+              background: linear-gradient(135deg, #6e8efb, #a777e3); 
+              color: white; 
+              padding: 20px; 
+              margin: 15px 0; 
+              border-radius: 12px; 
+              box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+              font-family: sans-serif;
+              line-height: 1.5;">
+            <h3 id="instr-title" style="margin-top: 0; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 10px;"></h3>
+            <ul id="instr-list" style="padding-left: 20px;"></ul>
+      </div>
+    </div>
+      <!--Main -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5 items-start">
+        <div class="flex flex-col gap-6">
+          <div class="bg-light-card border border-light-bord dark:bg-dark-900/80 
+                 dark:border-primary-500/20
+                 rounded-xl p-6 
+                 backdrop-blur-lg 
+                 shadow-2xl 
+                 hover:border-light-text
+                 dark:hover:border-primary-500/40
+                 transition-all duration-300">
+          <div class="mb-5 flex flex-col items-center text-center">
+            <h2 class="text-light-h dark:text-dark-text text-xl font-semibold pb-2 flex items-center gap-2">
+              <img src="slike\setting.png" alt="Settings"  class="w-8 h-8 object-contain" />
+              <span>Settings</span>
+            </h2>
+            <div class="h-[3px] w-32 rounded-full bg-gradient-to-r from-light-border to-light-text dark:from-primary-500 dark:to-primary-600"> </div>
+          </div>
+          <div class="flex flex-col gap-4 mb-6">
+            <!-- Target Directory -->
+             <div id="targetSectionWrapper" class="hidden">
+              <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                <label class="text-light-text dark:text-gray-300 font-medium min-w-32">Target Directory:</label>
+                <div class="flex gap-3 items-center flex-1 w-full overflow-hidden">
+                  <span id="targetDirDisplay"  class="text-gray-400 flex-1 px-3 py-2 bg-dark-800/50 rounded border border-gray-600 text-sm truncate max-w-[150px] sm:max-w-[300px]">
+                      Not set
+                  </span>
+                  <button id="selectTargetDir" class="flex items-center gap-2 btn-modern bg-light-panel text-light-text border border-light-border bg-gray-700/80 border border-primary-500/30 text-white px-4 py-2 rounded-lg hover:bg-gray-600/90 hover:border-primary-500/50 transition-all duration-300 whitespace-nowrap">
+                    <img src="slike\open-folder.png" alt="Folder" class="w-5 h-5 object-contain" />
+                      <span>Browse</span>
+                  </button>
+                </div>
+              </div>
+             </div>
+             <!-- Manual Prt -->
+            <div id="manualWrapper">
+            <!-- Encrypted Directory -->
+              <div  class="flex flex-col sm:flex-row gap-3 items-start sm:items-center mb-2">
+                <label class="text-light-text dark:text-gray-300 font-medium min-w-32">Encrypted Files Directory:</label>
+                <div class="flex gap-3 items-center flex-1 w-full overflow-hidden">
+                  <span id="encryptedDirDisplay" class="text-gray-400 flex-1 px-3 py-2 bg-dark-800/50 rounded border border-gray-600 text-sm truncate max-w-[150px] sm:max-w-[300px]">
+                      Not set
+                  </span>
+                  <button id="selectEncryptedDir" class="flex items-center gap-2 btn-modern bg-light-panel text-light-text border border-light-border bg-gray-700/80 border border-primary-500/30 text-white px-4 py-2 rounded-lg hover:bg-gray-600/90 hover:border-primary-500/50 transition-all duration-300 whitespace-nowrap">
+                    <img src="slike\open-folder.png" alt="Folder" class="w-5 h-5 object-contain" />
+                      <span>Browse</span>
+                  </button>
+                </div>
+              </div>
+                <!-- Decrypted Direcory -->
+              <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                <label class="text-light-text dark:text-gray-300 font-medium min-w-32">Decrypted Files Directory:</label>
+                <div class="flex gap-3 items-center flex-1 w-full overflow-hidden">
+                  <span id="decryptedDirDisplay" class="text-gray-400 flex-1 px-3 py-2 bg-dark-800/50 rounded border border-gray-600 text-sm truncate max-w-[150px] sm:max-w-[300px]">
+                      Not set
+                  </span>
+                  <button id="selectDecryptedDir" class="flex items-center gap-2 btn-modern bg-light-panel text-light-text border border-light-border bg-gray-700/80 border border-primary-500/30 text-white px-4 py-2 rounded-lg hover:bg-gray-600/90 hover:border-primary-500/50 transition-all duration-300 whitespace-nowrap">
+                    <img src="slike\open-folder.png" alt="Folder" class="w-5 h-5 object-contain" />
+                      <span>Browse</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Clear paths -->
+            <button id="clearDirs" class="flex justify-center bg-gradient-to-r from-primary-600 to-primary-500 text-white px-5 py-3 rounded-lg shadow-lg hover:from-primary-500 hover:to-primary-600 transition-all w-full sm:w-auto">
+               <img src="slike\brush.png" alt="Brush" class="w-5 h-5 object-contain" />
+                    <span>Clear paths</span>
+            </button>
+            <!-- FSW Algorithm Selection -->
+           <div id="fswAlgoWrapper" class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+            <label class="text-light-text dark:text-primary-400 font-medium min-w-32">FSW Algorithm:</label>
+            <select id="fswAlgorithmSelect"
+             class="flex-1 px-3 py-2 rounded-lg text-sm transition-all
+                    bg-light-card border border-light-border text-light-text
+                    dark:bg-dark-900 dark:border-primary-500/30 dark:text-primary-400
+                    focus:outline-none focus:ring-2 focus:ring-primary-500/50
+                    focus:border-primary-500">
+                <option class="bg-light-card text-light-text dark:bg-dark-900 dark:text-primary-400" value="doubletransposition">
+                  Double Transposition
+                </option>
+                <option class="bg-light-card text-light-text dark:bg-dark-900 dark:text-primary-400" value="a5">
+                  A5/2
+                </option>
+                <option class="bg-light-card text-light-text dark:bg-dark-900 dark:text-primary-400" value="cfb" selected>
+                  CFB Mode
+               </option>
+            </select>
+          </div>
+            <!-- Encrypt Secret Key -->
+            <div
+              class="flex flex-col sm:flex-row gap-3 items-start sm:items-center"
+            >
+              <img src="slike\locked.png" alt="locked" class="w-5 h-5 object-contain" />
+               <label class="text-light-text dark:text-gray-300 font-medium">Locked:</label>
+                <div class="flex gap-3 items-center flex-1 w-full">
+                <input id="encryptSecretKeyInput" type="text"
+                  placeholder="Enter encryption key..."
+                  class="flex-1 px-3 py-2 bg-light-panel bg-light-card border-light-border text-light-text bg-dark-800/50 border border-gray-600 rounded-lg text-light-text dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-all colors: {duration-300 text-sm font-mono">         
+              </div>
+            </div>
+            <!-- Decrypt Secret Key -->
+            <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                <img src="slike\unlock.png" alt="unlocked" class="w-5 h-5 object-contain" />
+                <label class="text-light-text dark:text-gray-300 font-medium">Unlocked:</label>
+                 <div class="flex gap-3 items-center flex-1 w-full">
+                  <input id="decryptSecretKeyInput" type="text"
+                  placeholder="Enter decryption key..."
+                  class="flex-1 px-3 py-2 bg-light-panel bg-light-card border-light-border text-light-text bg-dark-800/50 border border-gray-600 rounded-lg text-light-text dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-all colors: {duration-300 text-sm font-mono"/>
+              </div>
+            </div>
+          </div>
+          </div>
+          <!-- Recently used -->
+           <div class="bg-light-card border border-light-bord dark:bg-dark-900/80 
+                 dark:border-primary-500/20
+                 rounded-xl p-6 
+                 backdrop-blur-lg 
+                 shadow-2xl 
+                 hover:border-light-text
+                 dark:hover:border-primary-500/40
+                 transition-all duration-300">
+                <div class="mb-5 flex flex-col items-center text-center">
+                  <h2 class="text-light-h dark:text-dark-text text-xl font-semibold pb-2 flex items-center gap-2">
+                    <img src="slike\touch-screen.png" alt="Settings"  class="w-8 h-8 object-contain" />
+                    <span>Recently used</span>
+                  </h2>
+                  <div class="h-[3px] w-32 rounded-full bg-gradient-to-r from-light-border to-light-text dark:from-primary-500 dark:to-primary-600"> </div>
+                  <ul id="recentList" class="w-full text-left max-h-48 mt-2 overflow-y-auto rounded-lg p-3 font-mono text-sm bg-light-card text-light-text dark:bg-dark-950 dark:text-primary-400 border border-light-border dark:border-primary-500/30 divide-y divide-primary-500/10"></ul>                  <button id="clearHistoryBtn" class="mt-3 text-[10px] text-gray-500 hover:text-primary-500 transition-colors uppercase tracking-widest w-full text-center">
+                    Clear History
+                  </button>
+                </div>
+          </div>
+        </div>
+        <!-- Right part -->
+        <div class="flex flex-col gap-6">
+          <!-- TCP part -->
+        <div  id="tcpWrapper" class="flex flex-col lg:flex-row gap-6 w-full">
+          <!-- TCP Client Section - Send files to other students -->
+          <div id="tcpClientSection" class="hidden flex-1 rounded-xl p-6 backdrop-blur-lg shadow-2xl transition-all duration-300
+                                   bg-light-card border border-light-border
+                                   hover:border-light-text
+                                   dark:bg-dark-900/80 dark:border-primary-500/20
+                                   dark:hover:border-primary-500/40">
+          <div class="mb-5  flex flex-col items-center text-center">
+            <h2 class="text-light-h dark:text-dark-text text-xl font-semibold pb-2 flex items-center gap-2">
+              <img src="E:\za flesku\faks\IV godina\zastita\ZASTITA INFORMACIJA\slike\tcp2.png" alt="TCP" class="w-8 h-8 object-contain" />
+              <span>TCP - Send Files</span>
+            </h2>
+            <div class="h-[3px] w-32 rounded-full bg-gradient-to-r from-light-border to-light-text dark:from-primary-500 dark:to-primary-600"></div>
+          </div>
+          <div class="flex flex-col gap-4 mb-6">
+            <!-- Connection Settings -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Target Host -->
+              <div class="flex flex-col gap-2">
+                <label class="text-light-text  dark:text-gray-300 font-medium text-sm">Target Host:</label>
+                <input
+                  id="clientHostInput"
+                  type="text"
+                  placeholder="e.g., localhost or 192.168.1.100"
+                  value="localhost"
+                  class="flex-1 px-3 py-2 bg-light-panel bg-light-card border-light-border text-light-text bg-dark-800/50 border border-gray-600 rounded-lg text-light-text dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-all colors: {duration-300 text-sm font-mono" />
+              </div>
+              <!-- Target Port -->
+              <div class="flex flex-col gap-2">
+                <label class="text-light-text dark:text-gray-300 font-medium text-sm">Target Port:</label>
+                <input
+                  id="clientPortInput"
+                  type="number"
+                  placeholder="e.g., 3000"
+                  value="3000"
+                  min="1024"
+                  max="65535"
+                  class="flex-1 px-3 py-2 bg-light-panel bg-light-card border-light-border text-light-text bg-dark-800/50 border border-gray-600 rounded-lg text-light-text dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-all colors: {duration-300 text-sm font-mono"
+                />
+              </div>
+            </div>
+
+            <!-- File Selection -->
+            <div class="flex flex-col gap-3 mb-4">
+              <button
+                id="chooseTcpFile"
+                class="flex items-center gap-2 bg-gradient-to-r from-primary-600 to-primary-500 text-white px-5 py-3 rounded-lg shadow-lg hover:from-primary-500 hover:to-primary-600 transition-all disabled:opacity-50 disabled">
+                <span id="chooseTcpFileText">📄 Choose File</span>
+              </button>
+            </div>
+
+            <!-- Algorithm Selection -->
+            <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                <label class="text-light-text dark:text-primary-400 font-medium text-sm">
+                   Algorithm:
+                </label>
+                <select id="tcpAlgorithmSelect" class="w-full px-3 py-2 rounded-lg text-sm transition-all  bg-light-card border border-light-border text-light-text
+                                               dark:bg-dark-900 dark:border-primary-500/30 dark:text-primary-400
+                                               focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500">
+                 <option class="bg-light-card text-light-text dark:bg-dark-900 dark:text-primary-400" value="cfb">
+                    CFB Mode
+                  </option>
+                   <option class="bg-light-card text-light-text dark:bg-dark-900 dark:text-primary-400" value="doubletransposition">
+                    Double Transposition
+                   </option>
+                   <option class="bg-light-card text-light-text dark:bg-dark-900 dark:text-primary-400" value="a5">
+                     A5/2
+                   </option>
+                </select>
+            </div>
+            <!-- Send Button -->
+            <div class="flex flex-wrap gap-3 btn-row">
+              <button
+                id="sendFileBtn"
+                class="flex items-center gap-2 bg-gradient-to-r from-primary-600 to-primary-500 text-white px-5 py-3 rounded-lg shadow-lg hover:from-primary-500 hover:to-primary-600 transition-all disabled:opacity-50 disabled">
+                Send File
+              </button>
+            </div>
+          </div>
+          </div>
+          <!-- TCP Server Section - Receive files from other students -->
+          <div id="tcpServerSection" class =" hidden flex-1 rounded-xl p-6 backdrop-blur-lg shadow-2xl transition-all duration-300
+                                  bg-light-card border border-light-border
+                                  hover:border-light-text
+                                  dark:bg-dark-900/80 dark:border-primary-500/20
+                                  dark:hover:border-primary-500/40"      >
+        <div class="mb-5  flex flex-col items-center text-center">
+            <h2 class="text-light-h dark:text-dark-text text-xl font-semibold pb-2 flex items-center gap-2">
+              <img src="slike\tcp.png" alt="TCP" class="w-8 h-8 object-contain" />
+              <span>TCP - Receive Files</span>
+            </h2>
+          <div class="h-[3px] w-32 rounded-full bg-gradient-to-r
+             from-light-border to-light-text
+            dark:from-primary-500 dark:to-primary-600">
+          </div>
+        </div>
+          <div class="flex flex-col gap-4 mb-6">
+            <!-- Server Settings -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Server IP (read-only) -->
+              <div class="flex flex-col gap-2">
+                <label class="text-light-text dark:text-gray-300 font-medium text-sm">Your IP Address:</label>
+                <input
+                  id="serverHostDisplay"
+                  type="text"
+                  value="Loading..."
+                  readonly
+                  class="flex-1 px-3 py-2 bg-light-panel bg-light-card border-light-border text-light-text bg-dark-800/50 border border-gray-600 rounded-lg text-light-text dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-all colors: {duration-300 text-sm font-mono"/>
+              </div>
+              <!-- Server Port -->
+              <div class="flex flex-col gap-2">
+                <label class="text-light-text dark:text-gray-300 font-medium text-sm">Server Port:</label>
+                <input
+                  id="serverPortInput"
+                  type="number"
+                  placeholder="e.g., 3000"
+                  value="3000"
+                  min="1024"
+                  max="65535"
+                  class="flex-1 px-3 py-2 bg-light-panel bg-light-card border-light-border text-light-text bg-dark-800/50 border border-gray-600 rounded-lg text-light-text dark:text-gray-300 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 transition-all colors: {duration-300 text-sm font-mono"
+                />
+              </div>
+            </div>
+            <!-- Expected Algorithm Selection -->
+            <!-- <div class="flex flex-col gap-2 mb-4">
+              <label class="text-light-text dark:text-gray-300 font-medium text-sm">Expected Algorithm (for received files):</label>
+              <select id="serverAlgorithmSelect" class="w-full px-3 py-2 rounded-lg text-sm transition-all
+                                                bg-light-card border border-light-border text-light-text
+                                                dark:bg-dark-900 dark:border-primary-500/30 dark:text-primary-400
+                                                focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500">
+                 <option class="bg-light-card text-light-text dark:bg-dark-900 dark:text-primary-400" value="cfb">
+                    CFB Mode
+                 </option>
+                 <option class="bg-light-card text-light-text dark:bg-dark-900 dark:text-primary-400" value="doubleTransposition">
+                    Double Transposition
+                 </option>
+                 <option class="bg-light-card text-light-text dark:bg-dark-900 dark:text-primary-400" value="a5">
+                    A5/2
+                  </option>
+                </select>
+            </div> -->
+            <!-- Server Control -->
+            <div class="flex flex-wrap gap-3 btn-row">
+              <button
+                id="startServerBtn"
+                class="flex items-center gap-2 bg-gradient-to-r from-primary-600 to-primary-500 text-white px-5 py-3 rounded-lg shadow-lg hover:from-primary-500 hover:to-primary-600 transition-all disabled:opacity-50">
+                 Start Server
+              </button>
+              <button
+                id="stopServerBtn"
+                class="flex items-center gap-2 bg-gradient-to-r from-primary-600 to-primary-500 text-white px-5 py-3 rounded-lg shadow-lg hover:from-primary-500 hover:to-primary-600 transition-all disabled:opacity-50 hidden">
+                Stop Server
+              </button>
+            </div>
+            <!-- Server Status -->
+            <div class="text-sm text-gray-400">
+              <p>
+                <strong>Instructions:</strong> Share your IP address and port
+                with other students so they can send files to you. Received
+                files will be saved in the 'tcp_received' folder.
+              </p>
+            </div>
+          </div>
+          </div>
+        </div>
+        <!-- Encryption Section -->
+        <div id="manualWrapper" class="flex flex-col lg:flex-row gap-6 w-full mt-5">
+          <div id="manualSection" class="flex-1 rounded-xl p-6 backdrop-blur-lg shadow-2xl transition-all duration-300
+                                bg-light-card border border-light-border
+                                hover:border-light-text
+                                dark:bg-dark-900/80 dark:border-primary-500/20
+                                dark:hover:border-primary-500/40">
+          <div class="mb-5 flex flex-col items-center text-center">
+              <h2 class="flex items-center gap-2 text-light-h dark:text-dark-text text-xl font-semibold pb-2">
+                <img src="slike\shield.png" alt="Shield" class="w-8 h-8 object-contain" />
+                <span>Encryption</span>
+              </h2>
+              <div class="h-[3px] w-32 rounded-full bg-gradient-to-r
+                from-light-border to-light-text
+                dark:from-primary-500 dark:to-primary-600">
+             </div>
+          </div>
+          <!-- File Selection -->
+          <div class="flex flex-col gap-3 mb-4">
+            <button
+              id="chooseFile"
+              class="bg-gradient-to-r from-primary-600 to-primary-500 text-white px-5 py-3 rounded-lg shadow-lg hover:from-primary-500 hover:to-primary-600 transition-all w-full sm:w-auto">
+              <span id="chooseFileText">Choose File</span>
+            </button>
+          </div>
+          <!-- Enryption Selection -->
+          <div class="flex flex-col gap-3 mb-4">
+            <label class="text-light-text dark:text-primary-400 font-medium text-sm">Algorithm:</label>
+            <select id="algorithm" class="w-full px-3 py-2 rounded-lg text-sm transition-all
+                           bg-light-card border border-light-border text-light-text
+                           dark:bg-dark-900 dark:border-primary-500/30 dark:text-primary-400
+                           focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500">
+              <option class="bg-light-card text-light-text dark:bg-dark-900 dark:text-primary-400" value="cfb">
+                  CFB Mode
+              </option>
+              <option class="bg-light-card text-light-text dark:bg-dark-900 dark:text-primary-400" value="doubletransposition">
+                 Double Transposition
+              </option>
+               <option class="bg-light-card text-light-text dark:bg-dark-900 dark:text-primary-400" value="a5">
+                 A5/2
+              </option>
+            </select>
+          </div>
+          <!-- Encrypt Button -->
+          <div class="flex flex-wrap gap-3 items-center mb-4 btn-row">
+            <button
+              id="encrypt"
+              class="flex items-center gap-2 bg-gradient-to-r from-primary-600 to-primary-500 text-white px-5 py-3 rounded-lg shadow-lg hover:from-primary-500 hover:to-primary-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+              <img src="slike\locked.png" alt="locked" class="w-5 h-5 object-contain" />
+                <span>Locked</span>
+            </button>
+          </div>
+        </div>
+        <!--Decryption Section -->
+        <div class="flex-1 rounded-xl p-6 backdrop-blur-lg shadow-2xl transition-all duration-300
+            bg-light-card border border-light-border
+            hover:border-light-text
+            dark:bg-dark-900/80 dark:border-primary-500/20
+            dark:hover:border-primary-500/40">
+          <div class="mb-5  flex flex-col items-center text-center">
+             <h2 class="text-light-h dark:text-dark-text text-xl font-semibold pb-2 flex items-center gap-2">
+                <img src="slike\decryption.png" alt="Decryption" class="w-8 h-8 object-contain" />
+               <span>Decryption</span>
+            </h2>
+            <div class="h-[3px] w-32 rounded-full
+             bg-gradient-to-r
+             from-light-border to-light-text
+             dark:from-primary-500 dark:to-primary-600">
+            </div>
+          </div>
+          <!-- File Selection -->
+          <div class="flex flex-col gap-3 mb-4">
+            <button
+              id="chooseEncryptedFile"
+              class="bg-gradient-to-r from-primary-600 to-primary-500 text-white px-5 py-3 rounded-lg shadow-lg hover:from-primary-500 hover:to-primary-600 transition-all w-full sm:w-auto">
+              <span id="chooseEncryptedFileText">📄 Choose File</span>
+            </button>
+          </div>
+          <!-- Decryption Algorithm Selection -->
+          <div class="flex flex-col gap-3 mb-4">
+            <label class="text-light-text dark:text-primary-400 font-medium text-sm">Decryption Algorithm:</label>
+             <select id="decryptAlgorithmSelect" class="w-full px-3 py-2 rounded-lg text-sm transition-all
+                                    bg-light-card border border-light-border text-light-text
+                                    dark:bg-dark-900 dark:border-primary-500/30 dark:text-primary-400
+                                    focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500">
+              <option class="bg-light-card text-light-text dark:bg-dark-900 dark:text-primary-400" value="cfb">
+                CFB Mode
+              </option>
+              <option class="bg-light-card text-light-text dark:bg-dark-900 dark:text-primary-400" value="doubletransposition">
+                Double Transposition
+              </option>
+              <option class="bg-light-card text-light-text dark:bg-dark-900 dark:text-primary-400" value="a5">
+                A5/2
+              </option>
+            </select>
+          </div>
+          <!-- Decrypt Button -->
+          <div class="flex flex-wrap gap-3 items-center mb-4 btn-row">
+            <button
+              id="decrypt"
+              class="flex items-center bg-gradient-to-r from-primary-600 to-primary-500 text-white px-5 py-3 rounded-lg shadow-lg hover:from-primary-500 hover:to-primary-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+              <img src="slike\unlock.png" alt="unlocked" class="w-5 h-5 object-contain" />
+                <span> Unlocked</span>
+            </button>
+          </div>
+        </div>
+        </div>
+        <!-- Md5 hash -->
+         <div class="w-full rounded-xl p-4 bg-light-card border border-light-border dark:bg-dark-900/80 dark:border-primary-500/20">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+              <span class="text-light-h dark:text-dark-text font-semibold">File Integrity (MD5):</span>
+              <span id="md5ResultDisplay" class="font-mono text-xs text-primary-500 break-all bg-dark-950 p-2 rounded border border-primary-500/20">Not calculated</span>
+            </div>
+            <button id="runMd5" class="flex items-center gap-2 bg-gradient-to-r from-primary-600 to-primary-500 text-white px-5 py-3 rounded-lg shadow-lg hover:from-primary-500 hover:to-primary-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                Calculate MD5
+            </button>
+          </div>
+        </div>
+        <!-- Activity Log -->
+        <div class=" w-full max-w-none rounded-xl p-6 backdrop-blur-lg shadow-2xl transition-all duration-300 bg-light-card border border-light-border hover:border-light-text
+             dark:bg-dark-900/80 dark:border-primary-500/20
+             dark:hover:border-primary-500/40" >
+          <div class="flex flex-col items-center text-center">
+            <h2 class="text-light-h dark:text-dark-text text-xl font-semibold pb-2 flex items-center gap-2">
+                <img src="slike\activity-log.png" alt="activity-log" class="w-8 h-8 object-contain" />
+                  <span>Activity logs: </span>
+            </h2>
+             <div class="h-[3px] w-32 rounded-full
+               bg-gradient-to-r
+              from-light-border to-light-text
+              dark:from-primary-500 dark:to-primary-600">
+            </div>
+          </div><div id="log" class="
+            rounded-lg p-4 h-64 overflow-y-auto
+            font-mono text-sm leading-relaxed
+            transition-colors
+            bg-light-card text-light-text border border-light-border
+            dark:bg-dark-950 dark:text-primary-400 dark:border-primary-500/30">
+          </div>
+        </div>
+      </div>
+      </div>
+    <script src="renderer.js"></script>
+  </body>
+</html> 
